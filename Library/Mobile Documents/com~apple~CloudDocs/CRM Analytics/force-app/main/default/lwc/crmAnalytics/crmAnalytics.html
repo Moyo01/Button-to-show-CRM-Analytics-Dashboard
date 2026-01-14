@@ -1,0 +1,16 @@
+<template>
+    <lightning-quick-action-panel header="Sales Dashboard">
+      <wave-wave-dashboard-lwc
+        dashboard={dashboardId}
+        height={height}
+        show-header
+        hide-on-error={hideOnError}
+        state={stateJson}
+      ></wave-wave-dashboard-lwc>
+  
+      <div slot="footer">
+        <lightning-button variant="neutral" label="Close" onclick={handleClose}></lightning-button>
+      </div>
+    </lightning-quick-action-panel>
+  </template>
+  

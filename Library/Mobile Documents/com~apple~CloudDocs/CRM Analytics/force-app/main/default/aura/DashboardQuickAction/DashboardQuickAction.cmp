@@ -1,0 +1,50 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,
+                            force:hasRecordId"
+                access="global">
+
+    <!-- Config (dashboardId pulled from Custom Label in controller) -->
+    <aura:attribute name="dashboardId" type="String"/>
+    <aura:attribute name="height"      type="Integer" default="700"/>
+    <aura:attribute name="filtersJson" type="String"/>
+
+    <!-- Current record fields we may use for filtering -->
+    <aura:attribute name="simpleRecord" type="Object"/>
+    <aura:attribute name="recordError"  type="String"/>
+
+    <!-- Load fields from the current record (this example assumes Opportunity) -->
+    <force:recordData aura:id="recordLoader"
+                      recordId="{!v.recordId}"
+                      targetFields="{!v.simpleRecord}"
+                      fields="OwnerId,Owner.Name,StageName"
+                      recordUpdated="{!c.onRecordLoaded}"/>
+
+    <lightning:quickActionPanel header="Sales Dashboard">
+        <!-- Embed CRM Analytics (Tableau CRM) dashboard -->
+        <wave:waveDashboard dashboardId="{!v.dashboardId}"
+                            height="{!v.height}"
+                            showHeader="true"
+                            hideOnError="false"
+                            filter="{!v.filtersJson}"/>
+
+        <div class="slds-p-top_small slds-align_absolute-center">
+            <lightning:button variant="neutral" label="Close" onclick="{!c.close}"/>
+        </div>
+        
+        <!-- Debug info -->
+        <div class="slds-p-around_small slds-theme_shade">
+            <p><strong>🔍 Debug Info:</strong></p>
+            <p>Dashboard ID: {!v.dashboardId}</p>
+            <p>Height: {!v.height}</p>
+            <p>Filters: {!v.filtersJson}</p>
+            <p>Record ID: {!v.recordId}</p>
+        </div>
+
+        <!-- (Optional) quick debug: uncomment to see what’s being passed -->
+        <!--
+        <div class="slds-p-around_x-small slds-text-color_weak">
+            DashboardId: {!v.dashboardId}<br/>
+            Filters: {!v.filtersJson}
+        </div>
+        -->
+    </lightning:quickActionPanel>
+</aura:component>

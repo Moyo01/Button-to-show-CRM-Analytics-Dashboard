@@ -1,0 +1,10 @@
+/* Scoped to a body flag we toggle from the LWC so it only affects this modal */
+body.qa-wide-modal .slds-modal__container {
+    width: 95% !important;        /* was ~50% */
+    max-width: 110rem !important; /* ~1760px cap; tweak as you like */
+  }
+  
+  body.qa-wide-modal .slds-modal__content {
+    max-height: 85vh !important;  /* more vertical space inside modal */
+  }
+  
